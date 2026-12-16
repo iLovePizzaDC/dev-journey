@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.9.1](https://github.com/iLovePizzaDC/dev-journey/compare/v1.9.0...v1.9.1) (2026-12-16)
+
+
+### Reverts
+
+* use built in token ([#72](https://github.com/iLovePizzaDC/dev-journey/issues/72)) ([014fd0f](https://github.com/iLovePizzaDC/dev-journey/commit/014fd0fe29f920e027f4e20357398841c10ad143))
+* use built in token ([#72](https://github.com/iLovePizzaDC/dev-journey/issues/72)) ([36dd0c2](https://github.com/iLovePizzaDC/dev-journey/commit/36dd0c256bf1c2fee52623238f998593a8cea33d))
+
 ## [1.9.0](https://github.com/iLovePizzaDC/dev-journey/compare/v1.8.0...v1.9.0) (2026-10-24)
 
 
