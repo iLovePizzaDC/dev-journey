@@ -9,11 +9,13 @@ interface IButtonCommon {
 	className?: string;
 }
 
-interface IButtonAsButton extends IButtonCommon, ButtonHTMLAttributes<HTMLButtonElement> {
+interface IButtonAsButton
+	extends IButtonCommon, Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'className'> {
 	href?: undefined;
 }
 
-interface IButtonAsLink extends IButtonCommon, AnchorHTMLAttributes<HTMLAnchorElement> {
+interface IButtonAsLink
+	extends IButtonCommon, Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'children' | 'className'> {
 	href: string;
 }
 
