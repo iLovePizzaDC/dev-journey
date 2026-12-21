@@ -50,9 +50,13 @@ export const GITHUB_API = {
 	repoUrl: (repo: string) => `https://api.github.com/repos/${repo}`,
 } as const;
 
+export const CONTRIBUTIONS_API = {
+	baseUrl: 'https://github-contributions-api.jogruber.de/v4',
+} as const;
+
 export const THEME_COLORS = {
-	light: '#f3f6f4',
-	dark: '#121614',
+	light: '#f4f2f7',
+	dark: '#0f0c14',
 } as const satisfies Record<Theme, string>;
 
 export const SCROLL_SPY_THRESHOLDS = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] as const;
@@ -63,9 +67,4 @@ export const SCROLL_SPY_BOTTOM_OFFSET_PX = 80;
 
 export { MONTH_LABELS } from '@/shared/constants/date';
 
-export {
-	BADGE_CATEGORY_BORDER,
-	BADGE_CATEGORY_SURFACE,
-	BUTTON_VARIANT_CLASS,
-	TEXT_VARIANT_CLASS,
-} from '@/shared/constants/ui';
+export { BUTTON_VARIANT_CLASS, TEXT_VARIANT_CLASS } from '@/shared/constants/ui';

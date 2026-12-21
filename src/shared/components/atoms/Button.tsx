@@ -3,23 +3,29 @@ import type { ButtonVariant } from '@/shared/types';
 import { cn } from '@/shared/utils/cn';
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
 
-type ButtonCommon = {
+interface IButtonCommon {
 	children: ReactNode;
 	variant?: ButtonVariant;
 	className?: string;
-};
+}
 
-type ButtonAsButton = ButtonCommon & ButtonHTMLAttributes<HTMLButtonElement> & { href?: undefined };
+interface IButtonAsButton
+	extends IButtonCommon, Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'className'> {
+	href?: undefined;
+}
 
-type ButtonAsLink = ButtonCommon & AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
+interface IButtonAsLink
+	extends IButtonCommon, Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'children' | 'className'> {
+	href: string;
+}
 
-type IButton = ButtonAsButton | ButtonAsLink;
+type IButton = IButtonAsButton | IButtonAsLink;
 
 export function Button(props: IButton) {
 	const { children, variant = 'primary', className, ...rest } = props;
 
 	const classes = cn(
-		'inline-flex cursor-pointer items-center justify-center gap-2 rounded-sm border px-[1.15rem] py-[0.7rem] font-body text-[0.95rem] font-medium no-underline transition duration-200',
+		'inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border px-[1.15rem] py-[0.7rem] font-body text-[0.95rem] font-semibold no-underline transition duration-200',
 		BUTTON_VARIANT_CLASS[variant],
 		className,
 	);

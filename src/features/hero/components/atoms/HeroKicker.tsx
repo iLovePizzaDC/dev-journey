@@ -6,7 +6,11 @@ interface IHeroKicker {
 
 export function HeroKicker({ children }: IHeroKicker) {
 	return (
-		<Text as='p' variant='label' className='mb-4'>
+		<Text
+			as='p'
+			variant='label'
+			className='font-display text-sm font-bold tracking-normal text-accent normal-case dark:text-mark'
+		>
 			{children}
 		</Text>
 	);

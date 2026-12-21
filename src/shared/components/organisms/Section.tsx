@@ -13,7 +13,7 @@ interface ISection {
 
 export function Section({ id, eyebrow, title, description, children, className }: ISection) {
 	return (
-		<section id={id} className={cn('scroll-mt-20 pt-16', className)}>
+		<section id={id} className={cn('scroll-mt-24 pt-16 md:pt-24', className)}>
 			<Reveal>
 				<SectionHeader eyebrow={eyebrow} title={title} description={description} />
 			</Reveal>

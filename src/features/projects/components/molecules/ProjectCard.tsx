@@ -43,16 +43,18 @@ export function ProjectCard({
 			as='article'
 			delay={delay}
 			className={cn(
-				'group flex h-full flex-col border-t border-line transition duration-300 hover:-translate-y-0.5',
-				isCompact
-					? 'gap-2 py-4 md:border-0 md:border-t md:bg-transparent md:p-0 md:py-4'
-					: 'gap-2.5 py-5 md:border md:border-line md:bg-surface md:p-5 md:hover:border-accent/35',
+				'group flex h-full flex-col rounded-[1.35rem] border border-line bg-paper-elevated shadow-[0_10px_30px_color-mix(in_srgb,var(--ink)_6%,transparent)] transition-colors duration-300 hover:border-mark/70 dark:shadow-none',
+				isCompact ? 'gap-2 p-4' : 'gap-3 p-5 md:p-6',
 			)}
 			data-testid='project-card'
 			data-variant={variant}
 		>
 			<div className='flex flex-col gap-2'>
-				<Text as='h3' variant='subtitle'>
+				<Text
+					as='h3'
+					variant='subtitle'
+					className='transition-colors duration-300 group-hover:text-accent-strong'
+				>
 					{project.name}
 				</Text>
 				<ProjectStatusMeta project={project} github={github} loading={loading} />

@@ -38,6 +38,20 @@ Object.defineProperty(window, 'IntersectionObserver', {
 	value: createIntersectionObserver,
 });
 
+if (typeof globalThis.ResizeObserver === 'undefined') {
+	globalThis.ResizeObserver = class {
+		observe() {}
+		unobserve() {}
+		disconnect() {}
+	} as typeof ResizeObserver;
+}
+
+Object.defineProperty(globalThis, 'fetch', {
+	writable: true,
+	configurable: true,
+	value: () => Promise.reject(new Error('fetch disabled in tests')),
+});
+
 Object.defineProperty(window, 'matchMedia', {
 	writable: true,
 	configurable: true,

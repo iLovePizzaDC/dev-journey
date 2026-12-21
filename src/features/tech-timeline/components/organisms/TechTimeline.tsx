@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import {
-	groupTechnologiesByYear,
 	filterTechnologiesByCategory,
+	groupTechnologiesByCategory,
 } from '@/features/tech-timeline/utils/technologies';
 import { technologies } from '@/shared/content';
-import { TechYearGroup } from '@/features/tech-timeline/components/molecules/TechYearGroup';
+import { TechCategoryGroup } from '@/features/tech-timeline/components/molecules/TechCategoryGroup';
 import { TechCategoryFilter } from '@/features/tech-timeline/components/molecules/TechCategoryFilter';
 import type { TechCategoryFilter as TechCategoryFilterValue } from '@/features/tech-timeline/types';
 import type { Technology } from '@/shared/types';
@@ -21,9 +21,8 @@ export function TechTimeline({ items = technologies }: ITechTimeline) {
 	const [selectedCategory, setSelectedCategory] = useState<TechCategoryFilterValue>('all');
 
 	const filteredTechs = filterTechnologiesByCategory(items, selectedCategory);
-	const techsByYear = groupTechnologiesByYear(filteredTechs);
-	const years = [...techsByYear.keys()];
-	const lastYearIndex = years.length - 1;
+	const techsByCategory = groupTechnologiesByCategory(filteredTechs);
+	const categories = [...techsByCategory.keys()];
 
 	return (
 		<Section
@@ -34,17 +33,16 @@ export function TechTimeline({ items = technologies }: ITechTimeline) {
 		>
 			<TechCategoryFilter value={selectedCategory} onChange={setSelectedCategory} />
 
-			<ol className='grid'>
-				{years.map((year, index) => (
-					<TechYearGroup
-						key={year}
-						year={year}
-						techs={techsByYear.get(year) ?? []}
+			<ul className='grid gap-3 md:grid-cols-2'>
+				{categories.map((category, index) => (
+					<TechCategoryGroup
+						key={category}
+						category={category}
+						techs={techsByCategory.get(category) ?? []}
 						delay={index * 50}
-						isLast={index === lastYearIndex}
 					/>
 				))}
-			</ol>
+			</ul>
 		</Section>
 	);
 }

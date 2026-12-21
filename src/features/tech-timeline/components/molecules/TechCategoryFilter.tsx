@@ -1,9 +1,8 @@
 import type { TechCategoryFilter as TechCategoryFilterValue } from '@/features/tech-timeline/types';
 import { CATEGORY_FILTER_ICONS } from '@/features/tech-timeline/constants/categoryIcons';
 import { CategoryFilterButton } from '@/features/tech-timeline/components/atoms/CategoryFilterButton';
-import { BADGE_CATEGORY_BORDER, BADGE_CATEGORY_SURFACE, TECH_CATEGORIES } from '@/shared/constants';
+import { TECH_CATEGORIES } from '@/shared/constants';
 import { useLocale } from '@/shared/i18n';
-import { cn } from '@/shared/utils/cn';
 import { categoryLabel } from '@/shared/utils/labels';
 import type { TechCategory } from '@/shared/types';
 
@@ -11,6 +10,8 @@ interface ITechCategoryFilter {
 	value: TechCategoryFilterValue;
 	onChange: (value: TechCategoryFilterValue) => void;
 }
+
+const selectedClassName = 'border-transparent bg-ink text-paper dark:bg-mark dark:text-stage';
 
 export function TechCategoryFilter({ value, onChange }: ITechCategoryFilter) {
 	const { messages } = useLocale();
@@ -29,17 +30,12 @@ export function TechCategoryFilter({ value, onChange }: ITechCategoryFilter) {
 				label={messages.journey.all}
 				icon={CATEGORY_FILTER_ICONS.all}
 				isSelected={value === 'all'}
-				selectedClassName='border-transparent bg-accent-soft text-accent-strong'
+				selectedClassName={selectedClassName}
 				onClick={() => onChange('all')}
 			/>
 
 			{TECH_CATEGORIES.map((category) => {
 				const isSelected = value === category;
-				const selectedClassName = cn(
-					'text-ink',
-					BADGE_CATEGORY_BORDER[category],
-					BADGE_CATEGORY_SURFACE[category],
-				);
 
 				return (
 					<CategoryFilterButton
