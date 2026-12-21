@@ -1,6 +1,5 @@
-import type { Project, ProjectKind } from '@/shared/types';
-
-export type ProjectsByKind = Record<ProjectKind, Project[]>;
+import type { ProjectsByKind } from '@/features/projects/types';
+import type { Project } from '@/shared/types';
 
 export function groupProjectsByKind(projects: Project[]): ProjectsByKind {
 	const grouped: ProjectsByKind = {

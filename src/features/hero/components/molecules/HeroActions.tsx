@@ -13,7 +13,7 @@ export function HeroActions() {
 			<Button
 				onClick={() => scrollToSection(SECTION_IDS.projects)}
 				variant='primary'
-				className='group'
+				className='group border-transparent bg-ink text-paper hover:bg-mark hover:text-stage dark:bg-mark dark:text-stage dark:hover:bg-on-stage dark:hover:text-stage'
 			>
 				{messages.hero.viewProjects}
 				<Icon
@@ -22,7 +22,11 @@ export function HeroActions() {
 				/>
 			</Button>
 
-			<Button href={`mailto:${profile.email}`} variant='ghost'>
+			<Button
+				href={`mailto:${profile.email}`}
+				variant='ghost'
+				className='dark:border-on-stage/40 dark:text-on-stage dark:hover:border-on-stage dark:hover:bg-on-stage dark:hover:text-stage'
+			>
 				<Icon icon={EnvelopeIcon} />
 				{messages.hero.contact}
 			</Button>

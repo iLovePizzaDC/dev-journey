@@ -29,11 +29,11 @@ export function WorkRoleCard({ job, delay = 0, isLast = false }: IWorkRoleCard) 
 		<Reveal
 			as='article'
 			delay={delay}
-			className='relative grid gap-4 md:grid-cols-[11rem_1fr] md:gap-8'
+			className='relative grid gap-4 md:grid-cols-[13rem_1fr] md:gap-8'
 		>
 			<div className='md:pt-1'>
 				<time
-					className='font-display block text-lg font-semibold tracking-[-0.02em] text-ink'
+					className='font-display block text-lg leading-tight font-bold tracking-[-0.03em] text-ink'
 					dateTime={`${job.start}/${job.end ?? ''}`}
 					title={rangeLabel}
 				>
@@ -44,7 +44,7 @@ export function WorkRoleCard({ job, delay = 0, isLast = false }: IWorkRoleCard) 
 
 			<div className={`relative border-l border-line pl-6 md:pl-8 ${timelinePadding}`}>
 				<span
-					className='absolute top-2 left-0 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_0_4px_color-mix(in_srgb,var(--color-accent)_16%,transparent)]'
+					className='absolute top-2 left-0 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-mark'
 					aria-hidden='true'
 				/>
 

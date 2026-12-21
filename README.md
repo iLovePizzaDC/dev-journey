@@ -1,6 +1,6 @@
 # Dev Journey
 
-Personal portfolio. Career timeline, projects with live GitHub push data, and technologies ordered by when they were learned.
+Personal portfolio. Career timeline, projects with live GitHub push data, a contribution calendar, and a stack grouped by category.
 
 ## Stack
 
@@ -15,7 +15,7 @@ src/
     components/        # atoms | molecules | organisms
     hooks/ types/ constants/ utils/   # as needed
   shared/
-    api/               # GitHub client
+    api/               # GitHub and contribution clients
     components/        # reusable UI (atomic)
     content/           # profile, jobs, projects, techs
     constants/ hooks/ i18n/ theme/ types/ utils/

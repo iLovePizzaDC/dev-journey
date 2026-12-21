@@ -21,8 +21,7 @@ export function ThemeToggle({ className }: IThemeToggle) {
 			type='button'
 			onClick={toggleTheme}
 			className={cn(
-				'inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-sm border border-line text-ink transition duration-200 hover:border-ink hover:bg-surface',
-				'[&_svg]:transition-transform [&_svg]:duration-300 hover:[&_svg]:rotate-12',
+				'inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-line text-ink transition duration-200 hover:border-ink hover:bg-paper-elevated',
 				className,
 			)}
 			aria-label={label}

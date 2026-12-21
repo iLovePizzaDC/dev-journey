@@ -12,6 +12,14 @@ export type Messages = {
 		kicker: string;
 		viewProjects: string;
 		contact: string;
+		contributionsLabel: string;
+		contributionsCaption: string;
+		contributionsTotal: (count: string) => string;
+		contributionsLoading: string;
+		contributionsUnavailable: string;
+		contributionsDay: (count: number, date: string) => string;
+		contributionsLess: string;
+		contributionsMore: string;
 	};
 	journey: {
 		eyebrow: string;

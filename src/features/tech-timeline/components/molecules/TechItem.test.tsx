@@ -7,7 +7,6 @@ const tech: Technology = {
 	id: 'react',
 	name: 'React',
 	category: 'frontend',
-	acquiredYear: 2022,
 	note: {
 		de: 'Für UI-Arbeit',
 		en: 'For UI work',

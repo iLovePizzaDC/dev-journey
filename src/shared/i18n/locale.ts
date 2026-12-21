@@ -5,6 +5,10 @@ export function localize<T>(locale: Locale, value: Localized<T>): T {
 	return value[locale];
 }
 
+export function localeTag(locale: Locale): string {
+	return locale === 'de' ? 'de-DE' : 'en-US';
+}
+
 export function isLocale(value: string): value is Locale {
 	return (LOCALES as readonly string[]).includes(value);
 }

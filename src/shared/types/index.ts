@@ -13,8 +13,6 @@ export type Technology = {
 	id: string;
 	name: string;
 	category: TechCategory;
-	acquiredYear: number;
-	acquiredMonth?: number;
 	note?: Localized;
 };
 
