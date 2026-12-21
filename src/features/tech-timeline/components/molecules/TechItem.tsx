@@ -18,7 +18,7 @@ export function TechItem({ tech }: ITechItem) {
 		: `${tech.name}, ${categoryName}`;
 
 	return (
-		<li className='transition duration-300 hover:-translate-y-px'>
+		<li className='transition-colors duration-300 hover:text-accent-strong'>
 			<TechBadge name={tech.name} category={tech.category} title={note} aria-label={ariaLabel} />
 		</li>
 	);

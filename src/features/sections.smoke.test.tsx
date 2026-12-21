@@ -6,9 +6,10 @@ import { TechTimeline } from '@/features/tech-timeline';
 import { renderWithProviders } from '@/test/render';
 
 describe('HeroSection', () => {
-	it('renders the brand name', () => {
-		const { getByRole } = renderWithProviders(<HeroSection />);
+	it('renders the brand name', async () => {
+		const { getByRole, findByText } = renderWithProviders(<HeroSection />);
 		expect(getByRole('heading', { name: 'Nico Betz' })).toBeInTheDocument();
+		expect(await findByText('Contributions gerade nicht verfügbar')).toBeInTheDocument();
 	});
 });
 
@@ -22,7 +23,7 @@ describe('ExperienceSection', () => {
 describe('TechTimeline', () => {
 	it('renders the skills section heading', () => {
 		const { getByRole } = renderWithProviders(<TechTimeline />);
-		expect(getByRole('heading', { name: 'Wann ich was gelernt habe' })).toBeInTheDocument();
+		expect(getByRole('heading', { name: 'Mein Stack' })).toBeInTheDocument();
 	});
 });
 

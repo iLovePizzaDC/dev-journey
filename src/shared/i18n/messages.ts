@@ -13,6 +13,19 @@ export const messages: MessagesByLocale = {
 			kicker: 'Dev Journey',
 			viewProjects: 'Projekte ansehen',
 			contact: 'Kontakt',
+			contributionsLabel: 'GitHub Contributions',
+			contributionsCaption: 'Commits und andere Beiträge im letzten Jahr',
+			contributionsTotal: (count) => `${count} im letzten Jahr`,
+			contributionsLoading: 'Contributions werden geladen…',
+			contributionsUnavailable: 'Contributions gerade nicht verfügbar',
+			contributionsDay: (count, date) =>
+				count === 0
+					? `Keine Beiträge am ${date}`
+					: count === 1
+						? `1 Beitrag am ${date}`
+						: `${count} Beiträge am ${date}`,
+			contributionsLess: 'Weniger',
+			contributionsMore: 'Mehr',
 		},
 		experience: {
 			eyebrow: 'Berufsweg',
@@ -25,8 +38,8 @@ export const messages: MessagesByLocale = {
 		},
 		journey: {
 			eyebrow: 'Skills',
-			title: 'Wann ich was gelernt habe',
-			description: 'Technologien nach dem Jahr, in dem sie dazugekommen sind.',
+			title: 'Mein Stack',
+			description: 'Technologien, mit denen ich schon gearbeitet habe.',
 			categoriesAria: 'Kategorien',
 			all: 'Alle',
 		},
@@ -89,6 +102,19 @@ export const messages: MessagesByLocale = {
 			kicker: 'Dev Journey',
 			viewProjects: 'View projects',
 			contact: 'Contact',
+			contributionsLabel: 'GitHub Contributions',
+			contributionsCaption: 'Commits and other contributions from the last year',
+			contributionsTotal: (count) => `${count} in the last year`,
+			contributionsLoading: 'Loading contributions…',
+			contributionsUnavailable: 'Contributions unavailable right now',
+			contributionsDay: (count, date) =>
+				count === 0
+					? `No contributions on ${date}`
+					: count === 1
+						? `1 contribution on ${date}`
+						: `${count} contributions on ${date}`,
+			contributionsLess: 'Less',
+			contributionsMore: 'More',
 		},
 		experience: {
 			eyebrow: 'Career',
@@ -101,8 +127,8 @@ export const messages: MessagesByLocale = {
 		},
 		journey: {
 			eyebrow: 'Skills',
-			title: 'When I learned what',
-			description: 'Technologies by the year they became part of my stack.',
+			title: 'My stack',
+			description: 'Technologies I have already worked with.',
 			categoriesAria: 'Categories',
 			all: 'All',
 		},

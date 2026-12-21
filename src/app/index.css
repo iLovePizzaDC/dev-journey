@@ -1,40 +1,48 @@
-@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Syne:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap');
 @import 'tailwindcss';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-	--ink: #1a1f1c;
-	--ink-soft: #3d4741;
-	--muted: #6b756f;
-	--paper: #f3f6f4;
-	--paper-elevated: #fafcfb;
-	--line: #d5ddd8;
-	--accent: #0f766e;
-	--accent-soft: rgba(15, 118, 110, 0.12);
-	--accent-strong: #0b5c56;
-	--glow-a: #c8e6df;
-	--glow-b: #e8efe6;
-	--surface: rgba(255, 255, 255, 0.55);
-	--grain-opacity: 0.35;
-	--grain-blend: multiply;
+	--ink: #12182b;
+	--ink-soft: #2c3450;
+	--muted: #5c6680;
+	--paper: #eef1f6;
+	--paper-elevated: #ffffff;
+	--line: #d5dbe6;
+	--accent: #243056;
+	--accent-soft: rgba(18, 24, 43, 0.08);
+	--accent-strong: #1a2238;
+	--mark: #f0d20a;
+	--stage: #10162b;
+	--on-stage: #f4f6fb;
+	--surface: #ffffff;
+	--contrib-0: #d5dbe6;
+	--contrib-1: #c9b42a;
+	--contrib-2: #dcc824;
+	--contrib-3: #e8d01c;
+	--contrib-4: #f0d20a;
 }
 
 .dark {
-	--ink: #e8eeea;
-	--ink-soft: #c2cdc6;
-	--muted: #8a968f;
-	--paper: #121614;
-	--paper-elevated: #1a1f1c;
-	--line: #2c3430;
-	--accent: #2dd4bf;
-	--accent-soft: rgba(45, 212, 191, 0.12);
-	--accent-strong: #5eead4;
-	--glow-a: #16352f;
-	--glow-b: #1c2822;
-	--surface: rgba(26, 31, 28, 0.65);
-	--grain-opacity: 0.18;
-	--grain-blend: soft-light;
+	--ink: #f4f6fb;
+	--ink-soft: #d5dbe8;
+	--muted: #9aa3b8;
+	--paper: #070b14;
+	--paper-elevated: #171f34;
+	--line: #2d3a5c;
+	--accent: #f0d20a;
+	--accent-soft: rgba(240, 210, 10, 0.14);
+	--accent-strong: #f0d20a;
+	--mark: #f0d20a;
+	--stage: #10182c;
+	--on-stage: #f4f6fb;
+	--surface: #171f34;
+	--contrib-0: #243056;
+	--contrib-1: #c9b42a;
+	--contrib-2: #dcc824;
+	--contrib-3: #e8d01c;
+	--contrib-4: #f0d20a;
 }
 
 @theme {
@@ -47,67 +55,13 @@
 	--color-accent: var(--accent);
 	--color-accent-soft: var(--accent-soft);
 	--color-accent-strong: var(--accent-strong);
-	--color-glow-a: var(--glow-a);
-	--color-glow-b: var(--glow-b);
+	--color-mark: var(--mark);
+	--color-stage: var(--stage);
+	--color-on-stage: var(--on-stage);
 	--color-surface: var(--surface);
-	--color-cat-frontend: #0f766e;
-	--color-cat-backend: #1d4f7a;
-	--color-cat-database: #0e6674;
-	--color-cat-testing: #8a5a00;
-	--color-cat-devops: #5b4b8a;
-	--color-cat-tools: #5c6b63;
-	--color-cat-process: #7a4e3a;
 
-	--font-display: 'Syne', sans-serif;
-	--font-body: 'Figtree', sans-serif;
-
-	--animate-rise: rise 700ms ease both;
-	--animate-drift: drift 12s ease-in-out infinite alternate;
-	--animate-fade-up: fade-up 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
-	--animate-soft-pulse: soft-pulse 2.8s ease-in-out infinite;
-
-	@keyframes rise {
-		from {
-			opacity: 0;
-			transform: translateY(14px);
-		}
-		to {
-			opacity: 1;
-			transform: translateY(0);
-		}
-	}
-
-	@keyframes fade-up {
-		from {
-			opacity: 0;
-			transform: translateY(18px);
-		}
-		to {
-			opacity: 1;
-			transform: translateY(0);
-		}
-	}
-
-	@keyframes drift {
-		from {
-			transform: translate(0, 0) scale(1);
-		}
-		to {
-			transform: translate(-8%, 6%) scale(1.08);
-		}
-	}
-
-	@keyframes soft-pulse {
-		0%,
-		100% {
-			opacity: 0.55;
-			transform: scale(1);
-		}
-		50% {
-			opacity: 0.85;
-			transform: scale(1.04);
-		}
-	}
+	--font-display: 'Unbounded', 'Avenir Next', sans-serif;
+	--font-body: 'Manrope', 'Avenir Next', sans-serif;
 }
 
 @layer base {
@@ -123,43 +77,14 @@
 		color-scheme: dark;
 	}
 
-	html::before {
-		content: '';
-		position: fixed;
-		inset: 0;
-		z-index: -2;
-		pointer-events: none;
-		background:
-			radial-gradient(ellipse 130% 85% at 50% -18%, var(--glow-a), transparent 58%),
-			radial-gradient(ellipse 70% 55% at 0% 100%, var(--glow-b), transparent 48%),
-			radial-gradient(ellipse 70% 55% at 100% 100%, var(--glow-b), transparent 48%),
-			linear-gradient(
-				180deg,
-				color-mix(in srgb, var(--paper) 90%, var(--glow-a)) 0%,
-				var(--paper) 32%,
-				var(--paper) 100%
-			);
-	}
-
-	html::after {
-		content: '';
-		position: fixed;
-		inset: 0;
-		z-index: -1;
-		pointer-events: none;
-		opacity: var(--grain-opacity);
-		background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
-		mix-blend-mode: var(--grain-blend);
-	}
-
 	body {
 		margin: 0;
 		min-height: 100svh;
 		min-height: 100dvh;
 		overflow-x: clip;
 		font-family: var(--font-body);
-		font-size: 17px;
-		line-height: 1.55;
+		font-size: 18px;
+		line-height: 1.6;
 		color: var(--ink-soft);
 		background-color: var(--paper);
 		-webkit-tap-highlight-color: transparent;
@@ -178,6 +103,11 @@
 		min-height: 100dvh;
 	}
 
+	::selection {
+		background: var(--mark);
+		color: var(--stage);
+	}
+
 	a {
 		color: var(--accent-strong);
 		text-decoration-thickness: 1px;
@@ -186,6 +116,29 @@
 
 	a:hover {
 		color: var(--ink);
+	}
+
+	.contribution-calendar {
+		--cell: clamp(
+			7px,
+			calc((100cqi - var(--weekdays) - (var(--weeks) * var(--gap))) / var(--weeks)),
+			14px
+		);
+		--gap: 2px;
+		--weekdays: 1.5rem;
+	}
+
+	@media (max-width: 519px) {
+		.contribution-calendar {
+			--cell: 11px;
+			--weekdays: 0px;
+		}
+	}
+
+	@container (min-width: 720px) {
+		.contribution-calendar {
+			--gap: 3px;
+		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {

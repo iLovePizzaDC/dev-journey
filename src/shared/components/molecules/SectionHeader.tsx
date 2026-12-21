@@ -10,12 +10,15 @@ interface ISectionHeader {
 
 export function SectionHeader({ eyebrow, title, description, action }: ISectionHeader) {
 	return (
-		<header className='mb-6 flex max-w-xl items-end justify-between gap-5'>
+		<header className='mb-8 flex max-w-3xl items-end justify-between gap-6'>
 			<div>
 				{eyebrow ? (
-					<Text as='span' variant='label' className='mb-2 block'>
-						{eyebrow}
-					</Text>
+					<div className='mb-3 flex items-center gap-2'>
+						<span className='h-2 w-2 rounded-full bg-mark' aria-hidden='true' />
+						<Text as='span' variant='label'>
+							{eyebrow}
+						</Text>
+					</div>
 				) : null}
 
 				<Text as='h2' variant='title'>

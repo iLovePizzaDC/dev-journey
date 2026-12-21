@@ -2,55 +2,41 @@ import { describe, expect, it } from 'vitest';
 import type { Technology } from '@/shared/types';
 import {
 	filterTechnologiesByCategory,
-	groupTechnologiesByYear,
-	sortTechnologiesByAcquisition,
+	groupTechnologiesByCategory,
+	sortTechnologiesByName,
 } from '@/features/tech-timeline/utils/technologies';
 
 const sample: Technology[] = [
-	{
-		id: 'b',
-		name: 'TypeScript',
-		category: 'frontend',
-		acquiredYear: 2023,
-		acquiredMonth: 3,
-	},
-	{
-		id: 'a',
-		name: 'HTML5',
-		category: 'frontend',
-		acquiredYear: 2021,
-		acquiredMonth: 9,
-	},
-	{
-		id: 'c',
-		name: 'React',
-		category: 'frontend',
-		acquiredYear: 2023,
-		acquiredMonth: 1,
-	},
+	{ id: 'b', name: 'TypeScript', category: 'frontend' },
+	{ id: 'a', name: 'HTML5', category: 'frontend' },
+	{ id: 'c', name: 'React', category: 'frontend' },
 ];
 
-describe('sortTechnologiesByAcquisition', () => {
-	it('sorts by year then month then name', () => {
-		const sorted = sortTechnologiesByAcquisition(sample);
-		expect(sorted.map((tech) => tech.id)).toEqual(['a', 'c', 'b']);
+describe('sortTechnologiesByName', () => {
+	it('sorts technologies alphabetically', () => {
+		const sorted = sortTechnologiesByName(sample);
+		expect(sorted.map((tech) => tech.name)).toEqual(['HTML5', 'React', 'TypeScript']);
 	});
 });
 
-describe('groupTechnologiesByYear', () => {
-	it('groups sorted technologies by year', () => {
-		const groups = groupTechnologiesByYear(sample);
-		expect([...groups.keys()]).toEqual([2021, 2023]);
-		expect(groups.get(2023)?.map((tech) => tech.name)).toEqual(['React', 'TypeScript']);
+describe('groupTechnologiesByCategory', () => {
+	it('groups technologies by category and skips empty groups', () => {
+		const mixed: Technology[] = [...sample, { id: 'd', name: 'Jest', category: 'testing' }];
+		const groups = groupTechnologiesByCategory(mixed);
+
+		expect([...groups.keys()]).toEqual(['frontend', 'testing']);
+		expect(groups.get('frontend')?.map((tech) => tech.name)).toEqual([
+			'HTML5',
+			'React',
+			'TypeScript',
+		]);
+		expect(groups.get('testing')?.map((tech) => tech.name)).toEqual(['Jest']);
 	});
 });
 
 describe('filterTechnologiesByCategory', () => {
 	it('keeps only matching categories', () => {
-		const mixed: Technology[] = [
-			...sample,
-			{ id: 'd', name: 'Jest', category: 'testing', acquiredYear: 2023 },
-		];
+		const mixed: Technology[] = [...sample, { id: 'd', name: 'Jest', category: 'testing' }];
 		expect(filterTechnologiesByCategory(mixed, 'testing').map((tech) => tech.id)).toEqual(['d']);
 	});
 });

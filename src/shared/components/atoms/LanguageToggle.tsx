@@ -11,7 +11,7 @@ export function LanguageToggle({ className }: ILanguageToggle) {
 	return (
 		<div
 			className={cn(
-				'inline-flex items-center gap-1 rounded-sm border border-line p-0.5',
+				'inline-flex items-center gap-1 rounded-full border border-line p-0.5',
 				className,
 			)}
 			role='group'
@@ -25,8 +25,10 @@ export function LanguageToggle({ className }: ILanguageToggle) {
 						key={localeCode}
 						type='button'
 						className={cn(
-							'cursor-pointer rounded-sm px-2 py-1 text-xs font-semibold tracking-wide transition duration-200',
-							isActive ? 'bg-ink text-paper' : 'bg-transparent text-muted hover:text-ink',
+							'cursor-pointer rounded-full px-2 py-1 text-xs font-semibold tracking-wide transition duration-200',
+							isActive
+								? 'bg-ink text-paper dark:bg-mark dark:text-stage'
+								: 'bg-transparent text-muted hover:text-ink',
 						)}
 						aria-pressed={isActive}
 						onClick={() => setLocale(localeCode)}
