@@ -55,8 +55,8 @@ export const CONTRIBUTIONS_API = {
 } as const;
 
 export const THEME_COLORS = {
-	light: '#eef1f6',
-	dark: '#070b14',
+	light: '#f4f2f7',
+	dark: '#0f0c14',
 } as const satisfies Record<Theme, string>;
 
 export const SCROLL_SPY_THRESHOLDS = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] as const;

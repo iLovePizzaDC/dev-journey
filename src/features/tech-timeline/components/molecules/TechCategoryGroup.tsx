@@ -18,7 +18,7 @@ export function TechCategoryGroup({ category, techs, delay = 0 }: ITechCategoryG
 
 	return (
 		<Reveal as='li' delay={delay}>
-			<div className='rounded-[1.35rem] border border-line bg-paper-elevated px-4 py-4 shadow-[0_10px_30px_rgba(18,24,43,0.04)] md:px-5 dark:shadow-none'>
+			<div className='rounded-[1.35rem] border border-line bg-paper-elevated px-4 py-4 shadow-[0_10px_30px_color-mix(in_srgb,var(--ink)_6%,transparent)] md:px-5 dark:shadow-none'>
 				<div className='mb-3 flex items-center gap-2'>
 					<Icon icon={CATEGORY_FILTER_ICONS[category]} className='h-4 w-4 text-muted' />
 					<Text

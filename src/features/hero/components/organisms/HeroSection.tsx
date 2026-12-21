@@ -17,7 +17,7 @@ export function HeroSection() {
 	return (
 		<section
 			id={SECTION_IDS.top}
-			className='relative mt-4 scroll-mt-20 overflow-hidden rounded-[1.75rem] bg-paper-elevated px-6 py-12 text-ink shadow-[0_18px_48px_rgba(18,24,43,0.06)] ring-1 ring-line md:px-12 md:py-16 dark:bg-stage dark:text-on-stage dark:shadow-none dark:ring-line'
+			className='relative mt-4 scroll-mt-20 overflow-hidden rounded-[1.75rem] bg-paper-elevated px-6 py-12 text-ink shadow-[0_18px_48px_color-mix(in_srgb,var(--ink)_8%,transparent)] ring-1 ring-line md:px-12 md:py-16 dark:bg-stage dark:text-on-stage dark:shadow-none dark:ring-line'
 			aria-labelledby='hero-name'
 		>
 			<div

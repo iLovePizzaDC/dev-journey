@@ -43,7 +43,7 @@ export function ProjectCard({
 			as='article'
 			delay={delay}
 			className={cn(
-				'group flex h-full flex-col rounded-[1.35rem] border border-line bg-paper-elevated shadow-[0_10px_30px_rgba(18,24,43,0.04)] transition-colors duration-300 hover:border-mark/70 dark:shadow-none',
+				'group flex h-full flex-col rounded-[1.35rem] border border-line bg-paper-elevated shadow-[0_10px_30px_color-mix(in_srgb,var(--ink)_6%,transparent)] transition-colors duration-300 hover:border-mark/70 dark:shadow-none',
 				isCompact ? 'gap-2 p-4' : 'gap-3 p-5 md:p-6',
 			)}
 			data-testid='project-card'
